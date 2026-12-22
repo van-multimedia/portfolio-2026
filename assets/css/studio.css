@@ -492,7 +492,6 @@ main>section>.container{border-top:var(--line);padding:44px 0 94px}
 }
 
 .scroll-cue {position:absolute;bottom:54px;left:var(--edge);font:14px Studio,sans-serif;letter-spacing:.02em}
-#brand-board #share-project {color:#6be69e;white-space:nowrap;margin-left:auto;padding:12px;font:13px Studio,sans-serif}
 .board-heading h2 {font-family:Studio,sans-serif}
 #portfolio-flters button {min-height:44px}
 .portfolio .portfolio-wrap>img {filter:grayscale(.64) sepia(.46) hue-rotate(88deg) saturate(1.48) brightness(.94)}
@@ -507,7 +506,6 @@ main>section>.container{border-top:var(--line);padding:44px 0 94px}
  .board-heading>div {flex-basis:100%}
  .board-heading form {position:absolute;right:14px;top:12px}
  .board-heading h2 {padding-right:42px}
- #brand-board #share-project {margin:0;padding:8px 0}
  #brand-board[open] {gap:10px}
 }
 @media(max-height:560px){.scroll-cue {position:static;display:inline-block;margin-top:24px}}

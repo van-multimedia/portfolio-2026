@@ -177,16 +177,7 @@
       cover.dataset.hash = '#' + (byHash.has('#' + slug) ? slug + '-' + key : slug)
       byHash.set(cover.dataset.hash, cover)
     }
-    const share = select('#share-project')
     let returnHash = '#portfolio'
-    share.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(location.href)
-        share.textContent = 'Copied!'
-      } catch {
-        window.prompt('Copy this project link', location.href)
-      }
-    }
     function followProject() {
       const cover = byHash.get(location.hash)
       if (cover && !board.open) cover.click()
@@ -277,7 +268,6 @@
     on('click', '.brand-lightbox:not([hidden])', function(event) {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return
       event.preventDefault()
-      share.textContent = 'Copy Link'
       if (location.hash !== this.dataset.hash) {
         returnHash = location.hash
         history.replaceState(null, '', this.dataset.hash)
