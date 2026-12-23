@@ -347,6 +347,7 @@
         fallback.textContent = 'Watch on YouTube ↗'
         const frame = document.createElement('div')
         frame.className = 'video-frame'
+        frame.classList.toggle('portrait-video', this.classList.contains('portrait-video'))
         frame.append(player, fallback)
         art.append(frame)
         openOverview()
