@@ -39,4 +39,19 @@ function demo(){$('lines').innerHTML='<p>This is a storefront concept. No paymen
 function finish(){q=[0,0,0];$('count').textContent=0;$('lines').innerHTML='<p>Demo complete. No order was placed.</p><button class=pill onclick="bag.close()">Keep exploring</button>'}
 $('items').innerHTML=data.map(([n,t,d,p,c],j)=>'<article style="--c:'+c+'"><img src="'+pics[j]+'" alt="'+n+' pizza"><h3>'+n+'</h3><p>'+d+'</p><button class=pill onclick="add('+j+',1)">Add · $'+p+'</button></article>').join('')
 show(0)
+const hero=document.querySelector('header'),pack=document.querySelector('.case'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+let x=0,y=0,tx=0,ty=0,frame=0
+function render(){
+ frame=0;if(reduce.matches)return
+ x+=(tx-x)*.11;y+=(ty-y)*.11
+ const d=Math.min(Math.max(0,-hero.getBoundingClientRect().top),innerWidth<761?140:600)
+ const dist=Math.min(1,Math.max(-1,(pack.getBoundingClientRect().top+pack.offsetHeight/2-innerHeight/2)/innerHeight))
+ for(const [k,v] of Object.entries({x:x+'px',y:y+'px',d:d+'px',r:(d*.042+x*.18)+'deg'}))hero.style.setProperty('--'+k,v)
+ pack.style.setProperty('--box',dist*45+'px');pack.style.setProperty('--angle',dist*12+'deg')
+ if(Math.abs(x-tx)+Math.abs(y-ty)>.05)request()
+}
+function request(){if(!frame)frame=requestAnimationFrame(render)}
+hero.onpointermove=e=>{if(e.pointerType==='mouse'){tx=(e.clientX/innerWidth-.5)*25;ty=(e.clientY/innerHeight-.5)*22;request()}}
+hero.onpointerleave=()=>{tx=ty=0;request()}
+addEventListener('scroll',request,{passive:true});addEventListener('resize',request);reduce.onchange=request;request()
 </script></html>
