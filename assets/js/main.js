@@ -288,9 +288,10 @@
         notes.append(copy)
       }
       const tools = document.getElementById('tools-' + this.dataset.gallery)
+      const reels = document.getElementById('reels-' + this.dataset.gallery)
       if (tools) {
         notes.append(tools.content.cloneNode(true))
-      } else {
+      } else if (!reels) {
         const key = this.dataset.gallery
         const badges = document.createElement('div')
         badges.className = 'tools'
@@ -310,9 +311,16 @@
       }
       const isVideo = this.href.includes('youtube.com/embed/')
       art.replaceChildren()
-      art.classList.toggle('video-view', isVideo)
+      art.classList.toggle('video-view', isVideo || !!reels)
+      art.classList.toggle('reel-view', !!reels)
       const hasPoster = isVideo && this.closest('.portfolio-item').classList.contains('filter-web')
       art.classList.toggle('with-poster', hasPoster)
+      if (reels) {
+        art.append(reels.content.cloneNode(true))
+        art.scrollTop = 0
+        openOverview()
+        return
+      }
       if (isVideo) {
         if (hasPoster) {
           const poster = this.querySelector('img').cloneNode()

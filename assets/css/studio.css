@@ -513,3 +513,13 @@ main>section>.container{border-top:var(--line);padding:44px 0 94px}
 
 .resume .spartan strong {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
 .resume .spartan strong time {color:#bbc4bf;margin:0}
+
+.portfolio-wrap.reel-cover {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.board-art.reel-view {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),430px));
+  grid-template-rows:none;grid-auto-rows:clamp(540px,100%,860px);
+  align-content:start;justify-content:center;overflow:auto;overscroll-behavior:contain;
+}
+.reel-player {display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;gap:8px}
+.reel-player a {font-size:14px;text-align:center;padding:6px;color:#6be69e}
+.reel-player iframe {width:100%;height:100%;border:0;background:white}
